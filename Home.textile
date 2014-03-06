@@ -40,15 +40,19 @@ function my_wp_wlh_the_content( $content )
 
 ## Are custom post types supported?
 
-Yes, but you'll have to add them using a filter, e.g.:
+By default, the plugin works with WordPress' built in public post types: `post`, `page`, and `attachment`. To make it work with custom post types, you'll have to create a small configuration plugin. Copy the code below to a file named `config-wp-wlh.php`, upload the file to your [plugins folder](https://codex.wordpress.org/Must_Use_Plugins), and activate the plugin from the WordPress admin.
 
 ```
-add_filter( 'wp_wlh_post_types', 'my_wp_wlh_post_types', 10, 1 );
-function my_wp_wlh_post_types( $post_types )
+<?php
+/*
+ * Plugin Name: Config WP What Links Here
+ * Author: Me
+ * Version: 20140306
+ */
+add_filter( 'wp_wlh_post_types', 'config_wp_wlh_post_types', 0, 1 );
+function config_wp_wlh_post_types( $post_types )
 {
-    $post_types[] = 'myposttype';
-
-    return $post_types;
+    return array( 'post', 'some_post_type', 'another_post_type' );
 }
 ```
 
