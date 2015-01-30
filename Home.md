@@ -40,15 +40,12 @@ function my_wp_wlh_the_content( $content )
 
 ## Are custom post types supported?
 
-By default, the plugin works with WordPress' built in public post types: `post`, `page`, and `attachment`. To make it work with custom post types, you'll have to create a small configuration plugin. Copy the code below to a file named `config-wp-wlh.php`, upload the file to your [plugins folder](https://codex.wordpress.org/Must_Use_Plugins), and activate the plugin from the WordPress admin.
+Yes. By default, the plugin works with **all** public post types. WordPress' built-in public post types are: `post`, `page`, and `attachment`.
+
+To whitelist a specific set of post types (e.g. only interlink pages and posts, but exclude the `product` post type), use the `wp_wlh_post_types` filter:
 
 ```
 <?php
-/*
- * Plugin Name: Config WP What Links Here
- * Author: Me
- * Version: 20140306
- */
 add_filter( 'wp_wlh_post_types', 'config_wp_wlh_post_types', 0, 1 );
 function config_wp_wlh_post_types( $post_types )
 {
@@ -58,13 +55,13 @@ function config_wp_wlh_post_types( $post_types )
 
 ## How do I change the cron interval?
 
-You can change the default interval of two hours by defining the `WP_WLH_CRON_INTERVAL` constant in your `wp-config.php` file. Use an integer value representing seconds, e.g.:
+You can change the default interval of two hours by defining the `WP_WLH_CRON_INTERVAL` constant in the `wp-config.php` file of your WordPress installation. Use an integer value representing seconds, e.g.:
 
 `define( 'WP_WLH_CRON_INTERVAL', 1800 ); // every 30 minutes`
 
 To ensure the background queue does not grow too large, choose a value in correlation to the degree of editing activity on your site.
 
-Tip: You can use the [WP Crontrol](http://wordpress.org/plugins/wp-crontrol/) plugin to run the cron job at any time.
+Tip: You can use the [WP Crontrol](https://wordpress.org/plugins/wp-crontrol/) plugin to run the cron job at any time.
 
 ## Any hooks I can use?
 
