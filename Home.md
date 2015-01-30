@@ -88,3 +88,20 @@ Tip: You can use the [WP Crontrol](https://wordpress.org/plugins/wp-crontrol/) p
 * wp_wlh_linking_to
 * wp_wlh_the_content
 * wp_wlh_get_links
+
+## Code Snippets
+
+### Order posts by name
+
+To sort the posts by title, put the following in a custom plugin or in the `functions.php` file of your (child) theme:
+
+```
+add_filter( 'wp_wlh_shortcode_query_args', 'my_wp_wlh_shortcode_query_args', 10, 1 );
+function my_wp_wlh_shortcode_query_args( $query_args )
+{
+    $query_args['order'] = 'ASC';
+    $query_args['orderby'] = 'title';
+
+    return $query_args;
+}
+```
